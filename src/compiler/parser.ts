@@ -316,6 +316,23 @@ export function parser(tokens: Token[]): Program {
     const id = checkVariableIndex(VariableCall.value);
 
     current++; // Passando o Equals
+    const value = tokens[current];
+    if (value?.type === "BooleanLiteral") {
+      if (id === null || variables[id].kind !== "booleano") {
+        throw new SyntaxError(
+          `A variável ${VariableCall.value} não pode receber um valor booleano!`
+        );
+      }
+
+      current++;
+      return {
+        type: "VariableAtributtion",
+        value: `${value.value}`,
+        name: VariableCall.value,
+        kind: "booleano",
+      };
+    }
+
     const next = parse();
 
     if (next.type === "String") {

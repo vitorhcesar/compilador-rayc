@@ -13,7 +13,7 @@ imprima("Olá, " + nome)
 
 ## Status
 
-🚧 **Em desenvolvimento inicial (experimental).** A linguagem ainda é pequena: hoje ela suporta variáveis e constantes tipadas, textos, números, booleanos, soma/subtração, concatenação de textos e a função `imprima`. Não há (ainda) condicionais, laços, funções definidas pelo usuário nem testes automatizados.
+🚧 **Em desenvolvimento inicial (experimental).** A linguagem ainda é pequena: hoje ela suporta variáveis e constantes tipadas, textos, números, booleanos, soma/subtração, concatenação de textos e a função `imprima`. Não há (ainda) condicionais, laços nem funções definidas pelo usuário.
 
 ## Requisitos e instalação
 
@@ -25,7 +25,7 @@ cd compilador-rayc
 bun install      # ou: npm install
 ```
 
-Não há etapa de build: o TypeScript é executado diretamente.
+Não há etapa de build: o TypeScript é executado diretamente. Para testar a atribuição de booleanos com Node.js, execute `npm test`.
 
 ## Como executar um arquivo `.rayc`
 
