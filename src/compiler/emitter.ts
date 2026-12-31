@@ -55,7 +55,7 @@ export function emitter(program: Program): string {
   }
 
   function emitString(node: StringNode) {
-    return `'${node.value}'`;
+    return JSON.stringify(node.value);
   }
 
   function emitVariable(node: VariableNode) {
@@ -65,7 +65,7 @@ export function emitter(program: Program): string {
       return `${variableName} ${node.name}`;
     } else {
       if (node.kind === "texto") {
-        return `${variableName} ${node.name} = '${node.value}'`;
+        return `${variableName} ${node.name} = ${JSON.stringify(node.value)}`;
       }
 
       // Booleano, numero
@@ -79,7 +79,7 @@ export function emitter(program: Program): string {
 
   function emitVariableAtributtion(node: VariableAtributtionNode) {
     if (node.kind === "texto") {
-      return `${node.name} = '${node.value}'`;
+      return `${node.name} = ${JSON.stringify(node.value)}`;
     }
 
     // numero, booleano
